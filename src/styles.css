@@ -693,25 +693,21 @@ input {
 
 .timeline-media {
   width: 100%;
-  aspect-ratio: 4 / 3;
   background-color: var(--sage-tint);
   border-bottom: 1px solid var(--sage-border);
-  display: grid;
-  place-items: center;
   overflow: hidden;
 }
 
 .timeline-media__img,
 .timeline-media__video {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
 }
 
 .timeline-media__placeholder {
   width: 100%;
-  height: 100%;
+  min-height: 240px;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -740,6 +736,56 @@ input {
 
 .timeline-media__hint {
   font-size: 0.78rem;
+  color: var(--moss-muted);
+}
+
+.media-carousel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background-color: var(--sage-paper);
+  border-bottom: 1px solid var(--sage-border);
+}
+
+.media-nav-btn {
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--sage-border);
+  background-color: var(--cream-card);
+  color: var(--forest-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.media-nav-btn:hover {
+  background-color: var(--sage-tint);
+}
+
+.media-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.media-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--sage-border);
+}
+
+.media-dot--active {
+  background-color: var(--terracotta);
+}
+
+.media-count {
+  margin-left: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
   color: var(--moss-muted);
 }
 
@@ -892,6 +938,7 @@ input {
 }
 
 .flip-polaroid--compact .polaroid-placeholder {
+  min-height: 112px;
   padding: 6px;
   gap: 4px;
 }
@@ -928,23 +975,20 @@ input {
 
 .polaroid-frame {
   width: 100%;
-  aspect-ratio: 4 / 3;
   background-color: var(--sage-paper);
   border: 1px solid var(--sage-border);
   overflow: hidden;
-  display: grid;
-  place-items: center;
 }
 
 .polaroid-img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  display: block;
 }
 
 .polaroid-placeholder {
   width: 100%;
-  height: 100%;
+  min-height: 220px;
   padding: 14px;
   display: flex;
   flex-direction: column;

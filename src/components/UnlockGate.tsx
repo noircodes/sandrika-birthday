@@ -60,7 +60,7 @@ export const UnlockGate: React.FC<UnlockGateProps> = ({ onUnlock }) => {
         </p>
 
         <h1 id="unlock-heading" className="unlock-card__title">
-          Kenangan botani kecil, disegel khusus untukmu.
+          Sebelum masuk, ayo coba jawab ini dengan benarr!! 😗
         </h1>
 
         <p className="unlock-card__lead">

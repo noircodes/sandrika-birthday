@@ -30,6 +30,7 @@ export const TimelineDeck: React.FC<TimelineDeckProps> = ({
   onGoToPhotos,
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [mediaIndexes, setMediaIndexes] = useState<Record<string, number>>({});
   const [brokenMedia, setBrokenMedia] = useState<Record<string, boolean>>({});
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
@@ -46,6 +47,10 @@ export const TimelineDeck: React.FC<TimelineDeckProps> = ({
 
   const goNext = () => {
     setActiveIndex((prev) => Math.min(milestones.length - 1, prev + 1));
+  };
+
+  const setMilestoneMediaIndex = (milestoneId: string, nextIdx: number) => {
+    setMediaIndexes((prev) => ({ ...prev, [milestoneId]: nextIdx }));
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -65,7 +70,6 @@ export const TimelineDeck: React.FC<TimelineDeckProps> = ({
     touchStartX.current = null;
     touchStartY.current = null;
 
-    // Trigger slide only on deliberate horizontal swipe so vertical scroll stays smooth
     if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
       if (dx < 0) goNext();
       if (dx > 0) goPrev();
@@ -73,10 +77,10 @@ export const TimelineDeck: React.FC<TimelineDeckProps> = ({
   };
 
   return (
-    <section className="pocket-view" aria-label="Linimasa hubungan Desember hingga sekarang">
+    <section className="pocket-view" aria-label="Linimasa hubungan November hingga sekarang">
       <div className="timeline-header">
         <div>
-          <p className="pocket-kicker">Desember hingga Sekarang</p>
+          <p className="pocket-kicker">November hingga Sekarang</p>
           <h2 className="pocket-heading">Linimasa Cerita Kita</h2>
         </div>
         <span className="timeline-counter tabular-nums">
@@ -84,8 +88,8 @@ export const TimelineDeck: React.FC<TimelineDeckProps> = ({
         </span>
       </div>
 
-      {/* Horizontal December -> Present Ruler */}
-      <div className="timeline-ruler" role="tablist" aria-label="Pilih bulan dari Desember ke sekarang">
+      {/* Penggaris Bulan November -> Kini */}
+      <div className="timeline-ruler" role="tablist" aria-label="Pilih bulan dari November ke sekarang">
         <div className="timeline-ruler__track" aria-hidden="true">
           <div
             className="timeline-ruler__fill"
@@ -119,7 +123,7 @@ export const TimelineDeck: React.FC<TimelineDeckProps> = ({
         </div>
       </div>
 
-      {/* Horizontal Slide Carousel */}
+      {/* Carousel Horizontal Antar Linimasa */}
       <div
         className="timeline-carousel"
         onTouchStart={handleTouchStart}
@@ -131,7 +135,17 @@ export const TimelineDeck: React.FC<TimelineDeckProps> = ({
         >
           {milestones.map((item, idx) => {
             const isCurrentSlide = idx === activeIndex;
-            const hasMedia = Boolean(item.mediaSrc) && !brokenMedia[item.id];
+            const mediaList = Array.isArray(item.media) ? item.media : [];
+            const mediaIdx = Math.min(
+              mediaIndexes[item.id] ?? 0,
+              Math.max(0, mediaList.length - 1)
+            );
+            const activeMedia = mediaList[mediaIdx];
+            const mediaKey = `${item.id}-${mediaIdx}`;
+            const hasMedia =
+              Boolean(activeMedia?.src) && !brokenMedia[mediaKey];
+            const hasMultipleMedia = mediaList.length > 1;
+
             const isSaved = Boolean(savedMilestones[item.id]);
             const linkedTrack = item.trackId
               ? tracks.find((t) => t.id === item.trackId)
@@ -146,43 +160,97 @@ export const TimelineDeck: React.FC<TimelineDeckProps> = ({
                 className="timeline-slide"
               >
                 <div className="timeline-media">
-                  {hasMedia && item.mediaType === "video" ? (
+                  {hasMedia && activeMedia.type === "video" ? (
                     <video
-                      src={item.mediaSrc}
-                      poster={item.posterSrc}
+                      key={mediaKey}
+                      src={activeMedia.src}
+                      poster={activeMedia.posterSrc}
                       controls
                       playsInline
                       preload="metadata"
                       tabIndex={isCurrentSlide ? 0 : -1}
                       className="timeline-media__video"
                       onError={() =>
-                        setBrokenMedia((prev) => ({ ...prev, [item.id]: true }))
+                        setBrokenMedia((prev) => ({ ...prev, [mediaKey]: true }))
                       }
                     />
-                  ) : hasMedia && item.mediaType === "photo" ? (
+                  ) : hasMedia && activeMedia.type === "photo" ? (
                     <img
-                      src={item.mediaSrc}
-                      alt={item.title}
+                      key={mediaKey}
+                      src={activeMedia.src}
+                      alt={`${item.title} (${mediaIdx + 1} dari ${mediaList.length})`}
                       className="timeline-media__img"
                       onError={() =>
-                        setBrokenMedia((prev) => ({ ...prev, [item.id]: true }))
+                        setBrokenMedia((prev) => ({ ...prev, [mediaKey]: true }))
                       }
                     />
                   ) : (
                     <div className="timeline-media__placeholder">
                       <PolaroidBotanicalSketch variant={item.botanicalVariant} />
                       <span className="timeline-media__badge">
-                        {item.mediaType === "video" ? "Slot Video + Foto" : "Slot Foto + Video"}
+                        {activeMedia?.type === "video" ? "Slot Video + Foto" : "Slot Foto + Video"}
                       </span>
                       <span className="timeline-media__label">
-                        [{item.mediaSlotLabel}]
+                        [{activeMedia?.slotLabel}]
                       </span>
                       <span className="timeline-media__hint">
-                        Taruh file di <code>public/media/</code> lalu isi <code>mediaSrc</code>
+                        Taruh file di <code>public/media/</code> lalu isi di{" "}
+                        <code>src/data/timeline.ts</code>
                       </span>
                     </div>
                   )}
                 </div>
+
+                {hasMultipleMedia && (
+                  <div
+                    className="media-carousel-bar"
+                    aria-label={`Navigasi foto ${item.title}`}
+                  >
+                    <button
+                      type="button"
+                      tabIndex={isCurrentSlide ? 0 : -1}
+                      onClick={() =>
+                        setMilestoneMediaIndex(
+                          item.id,
+                          (mediaIdx - 1 + mediaList.length) % mediaList.length
+                        )
+                      }
+                      className="media-nav-btn"
+                      aria-label="Foto sebelumnya"
+                    >
+                      &lsaquo; Sebelum
+                    </button>
+
+                    <div className="media-dots" aria-hidden="true">
+                      {mediaList.map((_, dotIdx) => (
+                        <span
+                          key={dotIdx}
+                          className={`media-dot ${
+                            dotIdx === mediaIdx ? "media-dot--active" : ""
+                          }`}
+                        />
+                      ))}
+                      <span className="media-count tabular-nums">
+                        {mediaIdx + 1}/{mediaList.length}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      tabIndex={isCurrentSlide ? 0 : -1}
+                      onClick={() =>
+                        setMilestoneMediaIndex(
+                          item.id,
+                          (mediaIdx + 1) % mediaList.length
+                        )
+                      }
+                      className="media-nav-btn"
+                      aria-label="Foto berikutnya"
+                    >
+                      Lanjut &rsaquo;
+                    </button>
+                  </div>
+                )}
 
                 <div className="timeline-slide__body">
                   <p className="timeline-slide__date">{item.dateLabel}</p>

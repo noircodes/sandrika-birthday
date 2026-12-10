@@ -21,8 +21,14 @@ Di Windows PowerShell jika eksekusi `npm.ps1` diblokir, jalankan `npm.cmd instal
 
 1. **Pertanyaan Pembuka & Surat** (`src/data/letter.ts`):
    - Sesuaikan `UNLOCK_CONFIG` (menerima `wildflower`), `STORY_SLIDES`, dan `BIRTHDAY_LETTER` (ganti `[Nama Kamu]`).
-2. **Linimasa Slide Desember hingga Sekarang (Teks + Foto/Video)** (`src/data/timeline.ts`):
+2. **Linimasa Slide Desember hingga Sekarang (Teks + Banyak Foto/Video per Momen)** (`src/data/timeline.ts`):
    - Taruh file foto (`.jpg`, `.png`) atau video (`.mp4`) di dalam `public/media/`.
-   - Ubah `monthChip`, `dateLabel`, `title`, `story`, `mediaType` (`"photo"` atau `"video"`), dan `mediaSrc` (misalnya `"/media/desember.jpg"` atau `"/media/klip.mp4"`) di `RELATIONSHIP_TIMELINE`.
+   - Di setiap item pada `RELATIONSHIP_TIMELINE`, isi array `media` dengan satu atau beberapa foto/video (bisa di-next lewat carousel foto di dalam kartu linimasa):
+     ```ts
+     media: [
+       { type: "photo", src: "/media/desember-1.jpg", slotLabel: "Foto 01a" },
+       { type: "video", src: "/media/klip.mp4", posterSrc: "/media/cover.jpg", slotLabel: "Video 01b" },
+     ],
+     ```
 3. **Foto Polaroid** (`src/data/memories.ts`):
    - Taruh foto di `public/photos/` dan isi `imageSrc` pada setiap item di `POLAROID_MEMORIES`.

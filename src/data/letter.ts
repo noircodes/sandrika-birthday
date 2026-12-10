@@ -24,7 +24,7 @@ export const STORY_SLIDES: StorySlide[] = [
     id: "slide-2",
     tag: "Bab 02 • Lagu Kita",
     title: "Backsound WILDFLOWER menemani ceritamu.",
-    body: "Dari obrolan pertama itu sampai semua lagu favoritmu seperti SZA, .Feast, Hindia, dan Arctic Monkeys, musik selalu jadi bagian dari cerita kita.",
+    body: "Dari obrolan pertama itu sampai semua lagu favoritmu seperti .Feast, Hindia, dan Arctic Monkeys, musik selalu jadi bagian dari cerita kita.",
     detail: "Backsound Billie Eilish - WILDFLOWER akan terus berputar lembut selama kamu membuka halaman ini.",
   },
   {
@@ -40,14 +40,14 @@ export const BIRTHDAY_LETTER = {
   heading: "Untuk Rara, di 11 Desember",
   salutation: "Untuk Rara,",
   paragraphs: [
-    "Selamat ulang tahun. Membuat buku kenangan kecil ini terasa seperti cara paling jujur untuk merangkum lagu, momen kecil, dan rasa syukur yang aku simpan untukmu.",
-    "Terima kasih untuk setiap lagu yang kamu bagikan, setiap tawa yang datang tiba-tiba, dan caramu membuat hari yang sibuk terasa jauh lebih tenang hanya dengan hadir di dekatku.",
+    "Selamat ulang tahun, sayang. Di umur palindromemu ini, I feel like I'm the luckiest person alive to to be part of your birthday and to have you in my life.",
+    "Terima kasih untuk setiap momen yang kamu bagikan, setiap tawa yang datang tiba-tiba, dan caramu membuat hari yang sibuk terasa jauh lebih tenang hanya dengan hadir di dekatku.",
     "Aku menyisakan ruang di tumpukan Polaroid supaya kita bisa terus mengisinya dengan foto-foto nyata dari tahun ini dan semua 11 Desember berikutnya.",
   ],
-  closing: "Selalu mendukungmu,",
-  signature: "[Nama Kamu]",
+  closing: "Will always support you,",
+  signature: "Bububmu, Ilham",
   wishRevealTitle: "Harapanku di tahun barumu",
   wishRevealBody:
-    "Semoga tahun baru usiamu membawa pagi yang lembut, konser tempat kamu bisa ikut bernyanyi di setiap lagu Arctic Monkeys, .Feast, dan Hindia, lagu baru SZA dan Billie untuk diputar ulang, serta semua kebahagiaan yang selalu kamu bagikan ke orang lain.",
-  wishFootnote: "11 Desember • Kenangan Botani Vol. 01",
+    "Semoga tahun baru usiamu membawa kebahagiaan yang tak terhitung, sehat selalu, dan semua impianmu menjadi kenyataan. Aku akan selalu ada di sisimu, mendukungmu dalam setiap langkah.",
+  wishFootnote: "11 Desember • For my Beloved Rara",
 };
