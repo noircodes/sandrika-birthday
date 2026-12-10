@@ -152,7 +152,10 @@ export const App: React.FC = () => {
           )}
 
           {activeTab === "polaroids" && (
-            <PolaroidDeck memories={POLAROID_MEMORIES} />
+            <PolaroidDeck
+              memories={POLAROID_MEMORIES}
+              onGoToWish={() => setActiveTab("wish")}
+            />
           )}
 
           {activeTab === "wish" && (

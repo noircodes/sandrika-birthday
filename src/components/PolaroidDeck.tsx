@@ -4,9 +4,13 @@ import { FlipIcon, PolaroidBotanicalSketch } from "./BotanicalMarks";
 
 interface PolaroidDeckProps {
   memories: PolaroidMemory[];
+  onGoToWish: () => void;
 }
 
-export const PolaroidDeck: React.FC<PolaroidDeckProps> = ({ memories }) => {
+export const PolaroidDeck: React.FC<PolaroidDeckProps> = ({
+  memories,
+  onGoToWish,
+}) => {
   const [viewMode, setViewMode] = useState<"stack" | "grid">("stack");
   const [activeIndex, setActiveIndex] = useState(0);
   const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
@@ -150,9 +154,15 @@ export const PolaroidDeck: React.FC<PolaroidDeckProps> = ({ memories }) => {
             <button type="button" onClick={handleShuffle} className="btn-ghost">
               Acak
             </button>
-            <button type="button" onClick={handleNext} className="btn-primary">
-              Lanjut
-            </button>
+            {activeIndex < memories.length - 1 ? (
+              <button type="button" onClick={handleNext} className="btn-primary">
+                Lanjut
+              </button>
+            ) : (
+              <button type="button" onClick={onGoToWish} className="btn-primary">
+                Lanjut ke Harapan
+              </button>
+            )}
           </div>
         </div>
       ) : (
