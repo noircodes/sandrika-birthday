@@ -26,18 +26,29 @@ export const StoryDeck: React.FC<StoryDeckProps> = ({
   onGoToTimeline,
 }) => {
   const [slideIndex, setSlideIndex] = useState(0);
+  const [direction, setDirection] = useState<"next" | "prev">("next");
   const touchStartX = useRef<number | null>(null);
 
   const slide = STORY_SLIDES[slideIndex];
   const activelyPlaying = isCurrentTrack && isPlaying;
   const shownElapsed = isCurrentTrack ? elapsedSec : 0;
 
+  const goToIndex = (nextIdx: number) => {
+    if (nextIdx === slideIndex) return;
+    setDirection(nextIdx > slideIndex ? "next" : "prev");
+    setSlideIndex(nextIdx);
+  };
+
   const goPrev = () => {
-    setSlideIndex((prev) => Math.max(0, prev - 1));
+    if (slideIndex > 0) {
+      goToIndex(slideIndex - 1);
+    }
   };
 
   const goNext = () => {
-    setSlideIndex((prev) => Math.min(STORY_SLIDES.length - 1, prev + 1));
+    if (slideIndex < STORY_SLIDES.length - 1) {
+      goToIndex(slideIndex + 1);
+    }
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -63,7 +74,7 @@ export const StoryDeck: React.FC<StoryDeckProps> = ({
             role="tab"
             aria-selected={idx === slideIndex}
             aria-label={`Bab ${idx + 1}: ${item.title}`}
-            onClick={() => setSlideIndex(idx)}
+            onClick={() => goToIndex(idx)}
             className={`story-progress__bar ${
               idx <= slideIndex ? "story-progress__bar--active" : ""
             }`}
@@ -76,9 +87,18 @@ export const StoryDeck: React.FC<StoryDeckProps> = ({
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
-        <p className="pocket-kicker">{slide.tag}</p>
-        <h1 className="story-card__title">{slide.title}</h1>
-        <p className="story-card__body">{slide.body}</p>
+        <div
+          key={slide.id}
+          className={`story-slide-content ${
+            direction === "next"
+              ? "story-slide-content--next"
+              : "story-slide-content--prev"
+          }`}
+        >
+          <p className="pocket-kicker">{slide.tag}</p>
+          <h1 className="story-card__title">{slide.title}</h1>
+          <p className="story-card__body">{slide.body}</p>
+        </div>
 
         <div className="story-vinyl-box">
           <button
@@ -131,7 +151,9 @@ export const StoryDeck: React.FC<StoryDeckProps> = ({
           )}
         </div>
 
-        <p className="story-card__detail">{slide.detail}</p>
+        <p key={`${slide.id}-detail`} className="story-card__detail">
+          {slide.detail}
+        </p>
 
         <div className="story-card__nav">
           <button

@@ -179,6 +179,8 @@ export const TimelineDeck: React.FC<TimelineDeckProps> = ({
                       key={mediaKey}
                       src={activeMedia.src}
                       alt={`${item.title} (${mediaIdx + 1} dari ${mediaList.length})`}
+                      loading="lazy"
+                      decoding="async"
                       className="timeline-media__img"
                       onError={() =>
                         setBrokenMedia((prev) => ({ ...prev, [mediaKey]: true }))

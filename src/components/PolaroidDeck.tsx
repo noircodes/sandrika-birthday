@@ -76,6 +76,8 @@ export const PolaroidDeck: React.FC<PolaroidDeckProps> = ({ memories }) => {
                 <img
                   src={memory.imageSrc}
                   alt={memory.caption}
+                  loading="lazy"
+                  decoding="async"
                   className="polaroid-img"
                   onError={() =>
                     setBrokenImages((prev) => ({ ...prev, [memory.id]: true }))
