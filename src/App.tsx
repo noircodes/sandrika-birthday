@@ -165,7 +165,7 @@ export const App: React.FC = () => {
             [
               { id: "story", label: "01 Cerita" },
               { id: "timeline", label: "02 Linimasa" },
-              { id: "polaroids", label: "03 Foto" },
+              { id: "polaroids", label: "03 Kenangan" },
               { id: "wish", label: "04 Harapan" },
             ] as const
           ).map((tab) => {
