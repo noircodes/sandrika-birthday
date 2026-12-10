@@ -32,7 +32,7 @@ export const RELATIONSHIP_TIMELINE: TimelineMilestone[] = [
     dateLabel: "Januari - Awal mula",
     title: "Obrolan pertama tentang WILDFLOWER",
     story:
-      "Semuanya berawal dari membahas musik dan lagu WILDFLOWER milik Billie Eilish. Kamu bisa menaruh tangkapan layar obrolan pertama atau beberapa foto awal Desember di sini.",
+      "Semuanya berawal dari membahas musik dan lagu WILDFLOWER milik Billie Eilish. Obrolan itu membuat kita terus berbicara, dan akhirnya kita mulai saling mengenal lebih dekat.",
     media: [
       {
         type: "photo",

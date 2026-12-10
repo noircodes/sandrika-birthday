@@ -38,11 +38,12 @@ export const STORY_SLIDES: StorySlide[] = [
 
 export const BIRTHDAY_LETTER = {
   heading: "Untuk Rara, di 11 Desember",
-  salutation: "Untuk Rara,",
+  salutation: "Halo Sayang,",
   paragraphs: [
     "Selamat ulang tahun, sayang. Di umur palindromemu ini, I feel like I'm the luckiest person alive to to be part of your birthday and to have you in my life.",
     "Terima kasih untuk setiap momen yang kamu bagikan, setiap tawa yang datang tiba-tiba, dan caramu membuat hari yang sibuk terasa jauh lebih tenang hanya dengan hadir di dekatku.",
     "Aku menyisakan ruang di tumpukan Polaroid supaya kita bisa terus mengisinya dengan foto-foto nyata dari tahun ini dan semua 11 Desember berikutnya.",
+    "Suka banget sama senyum manismuu, aku akan menjaga senyum itu tetap ada di wajahmuu buat selamanyaa. You deserve all the happiness in the world, and I will always be here to support you in every step of your journey.",
   ],
   closing: "Will always support you,",
   signature: "Bububmu, Ilham",
